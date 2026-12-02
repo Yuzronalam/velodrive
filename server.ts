@@ -490,7 +490,7 @@ async function startServer() {
     }
   );
 
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
@@ -505,19 +505,19 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
- // Jalankan server lokal hanya jika tidak berjalan di Vercel
- if (!process.env.VERCEL) {
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`VeloDrive server listening on http://0.0.0.0:${PORT}`);
-  });
-}
+  // Jalankan server lokal hanya jika tidak berjalan di Vercel
+  if (!process.env.VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`VeloDrive server listening on http://0.0.0.0:${PORT}`);
+    });
+  }
 
-return app;
+  return app;
 }
 
 const appPromise = startServer();
 
 export default async function handler(req: any, res: any) {
-const app = await appPromise;
-return app(req, res);
+  const app = await appPromise;
+  return app(req, res);
 }
