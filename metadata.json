@@ -1,0 +1,6 @@
+{
+  "name": "VeloDrive",
+  "description": "Platform e-commerce rental mobil modern dengan pemesanan online instan, integrasi pembayaran digital, dan manajemen armada terpadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
