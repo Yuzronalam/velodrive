@@ -42,7 +42,7 @@ export const requireAuth = async (
         ? decoded.name.trim()
         : email.split('@')[0] || 'Pengguna';
 
-    req.dbUser = await getOrCreateUser(decoded.uid, email, displayName);
+    req.dbUser = await getOrCreateUser(decoded.uid, email, displayName) as DbUserRecord;
     next();
   } catch (error) {
     console.error('Auth verification failed:', error);
