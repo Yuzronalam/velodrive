@@ -505,9 +505,19 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
+ // Jalankan server lokal hanya jika tidak berjalan di Vercel
+ if (!process.env.VERCEL) {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`VeloDrive server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer();
+return app;
+}
+
+const appPromise = startServer();
+
+export default async function handler(req: any, res: any) {
+const app = await appPromise;
+return app(req, res);
+}
