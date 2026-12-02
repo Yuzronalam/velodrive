@@ -21,12 +21,12 @@ import {
   updateBookingStatus,
   updateMaintenanceLogStatus,
   updateVehicle,
-} from './src/db/queries.ts';
+} from './src/db/queries';
 import {
   requireAdmin,
   requireAuth,
   type AuthRequest,
-} from './src/middleware/auth.ts';
+} from './src/middleware/auth';
 
 dotenv.config();
 
