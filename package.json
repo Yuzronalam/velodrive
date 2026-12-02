@@ -6,7 +6,7 @@
 "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "vite build && npx esbuild server.ts --bundle --platform=node --format=esm --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=api/index.js",
+    "build": "vite build && npx esbuild server.ts --bundle --platform=node --format=esm --external:vite --external:@tailwindcss/vite --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --outfile=api/index.js",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js api/index.js",
     "lint": "tsc --noEmit"
