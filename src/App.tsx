@@ -443,7 +443,7 @@ function StorefrontApp() {
 
       <footer className="bg-white border-t border-slate-200 py-8 no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 VeloDrive Indonesia. Seluruh hak cipta dilindungi.</p>
+          <p>© 2026 VeloDrive by AlamRentCar Indonesia. Owner : Agusto Yuzron Alam.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
